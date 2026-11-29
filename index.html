@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionAI - AI Model Training Studio</title>
+
+<!-- TensorFlow.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<!-- MobileNet -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Vision<span>AI.</span></div>
+    <div class="status" id="systemStatus">
+        ● Initializing AI engine...
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>AI Model Training Studio</h1>
+        <p>
+            Create custom image classes, upload training images,
+            train your own AI classifier and recognize objects
+            using your webcam.
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <!-- CLASS MANAGEMENT -->
+
+        <section class="card">
+
+            <h2>01. Create Image Classes</h2>
+
+            <input
+                type="text"
+                id="className"
+                placeholder="Enter class name (Example: Mobile)"
+                maxlength="50"
+            >
+
+            <button class="primary" onclick="addClass()">
+                + Add Class
+            </button>
+
+            <p class="small">
+                Create at least two different classes.
+                Upload multiple images for each class.
+            </p>
+
+            <div id="classContainer"></div>
+
+        </section>
+
+
+        <!-- TRAINING -->
+
+        <section class="card">
+
+            <h2>02. Train Your Model</h2>
+
+            <p class="small">
+                Your images will be processed using MobileNet.
+                A new classifier will learn to recognize your classes.
+            </p>
+
+            <div class="progress-bg">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div id="trainingStatus">
+                Waiting for training images...
+            </div>
+
+            <button
+                class="green"
+                id="trainBtn"
+                onclick="trainModel()"
+                disabled
+            >
+                Train AI Model
+            </button>
+
+            <button
+                class="gray"
+                id="saveBtn"
+                onclick="saveModel()"
+                disabled
+            >
+                Download Model
+            </button>
+
+            <button
+                class="gray"
+                id="labelsBtn"
+                onclick="downloadLabels()"
+                disabled
+            >
+                Download Labels
+            </button>
+
+            <div id="trainingAccuracy"></div>
+
+        </section>
+
+
+        <!-- CAMERA RECOGNITION -->
+
+        <section class="card full">
+
+            <h2>03. Live Camera Recognition</h2>
+
+            <p class="small">
+                Start your webcam and show an object in front
+                of the camera. The trained AI model will identify it.
+            </p>
+
+            <div class="camera-preview" id="cameraPreview">
+
+                <div class="camera-placeholder">
+                    <div class="icon">📷</div>
+                    <h3>Camera is inactive</h3>
+                    <p>Train your model and start the camera.</p>
+                </div>
+
+            </div>
+
+            <button
+                class="primary"
+                id="cameraStart"
+                onclick="startRecognition()"
+                disabled
+            >
+                ▶ Start Camera
+            </button>
+
+            <button
+                class="red"
+                id="cameraStop"
+                onclick="stopRecognition()"
+                disabled
+            >
+                ■ Stop Camera
+            </button>
+
+            <div class="top-result">
+
+                <small>TOP PREDICTION</small>
+
+                <h3 id="topPrediction">Waiting...</h3>
+
+                <p id="topConfidence" class="small">
+                    No prediction available
+                </p>
+
+            </div>
+
+            <h2>Class Probabilities</h2>
+
+            <div id="cameraResult">
+                <div class="empty">
+                    Train your model and start camera recognition.
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    VisionAI · TensorFlow.js · MobileNet Transfer Learning
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
