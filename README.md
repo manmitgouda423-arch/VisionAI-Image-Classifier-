@@ -38,7 +38,7 @@ VisionAI/
 ### 5. Installation and Setup
 1. Clone the repository:
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/manmitgouda423-arch/VisionAI-Image-Classifier.git
    ```
 2. Open the project folder in VS Code.
 3. Install the Live Server extension.
